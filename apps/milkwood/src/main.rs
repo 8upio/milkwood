@@ -1,6 +1,7 @@
 mod app;
 mod cloud;
 mod planner;
+mod reading;
 mod show;
 mod theme;
 mod widgets;
@@ -41,9 +42,15 @@ fn main() -> Result<()> {
 }
 
 fn run_ui(show_path: String, files: Vec<std::path::PathBuf>) -> Result<()> {
+    // The window's icon, where the system takes one from the window: the
+    // task bar on Windows and Linux, the Dock on macOS when the mixer runs
+    // outside its bundle.
+    let icon = eframe::icon_data::from_png_bytes(include_bytes!("../assets/icon.png"))
+        .map_err(|e| anyhow!("the built-in icon does not load: {e}"))?;
     let options = eframe::NativeOptions {
         viewport: eframe::egui::ViewportBuilder::default()
             .with_title("Milkwood")
+            .with_icon(icon)
             .with_inner_size([1440.0, 900.0])
             .with_min_inner_size([900.0, 600.0]),
         ..Default::default()

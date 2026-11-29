@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- The app icon: the three meter bars of the Milkwood mark on the mixer's
+       dark desk, in the shape and margins of a macOS icon. icon.icns and
+       icon.png are made from this file, see scripts/icon.sh. -->
+  <defs>
+    <linearGradient id="desk" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2b303b"/>
+      <stop offset="1" stop-color="#15181e"/>
+    </linearGradient>
+  </defs>
+  <rect x="100" y="100" width="824" height="824" rx="185" fill="url(#desk)"/>
+  <rect x="278" y="434" width="104" height="312" rx="52" fill="#3dcb72"/>
+  <rect x="460" y="278" width="104" height="468" rx="52" fill="#3dcb72"/>
+  <rect x="642" y="512" width="104" height="234" rx="52" fill="#f6ad3c"/>
+</svg>

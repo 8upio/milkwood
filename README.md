@@ -76,7 +76,9 @@ cargo run --release -p milkwood -- devices # list audio devices
 ```
 
 Press Soundcheck on a channel, speak normally for nine seconds and stay quiet
-for three. Milkwood sets the channel and tells you what it found; Undo restores
+for three. The dialog offers a few lines to read, in English, German, French
+or Spanish, that bring the sounds a check has to hear: pops, hissing s, dark
+and nasal ones. Milkwood sets the channel and tells you what it found; Undo restores
 the previous settings. The spectral targets are first values and still need
 tuning with real voices.
 

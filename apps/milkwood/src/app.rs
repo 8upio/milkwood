@@ -2,6 +2,7 @@
 
 use crate::planner::Planner;
 use crate::planner::{PlannerAction, RemoteView};
+use crate::reading::Language;
 use crate::show::{
     guest_device, guest_slot, new_aux, new_channel, player_device, player_index, Show, PLAYERS,
 };
@@ -36,6 +37,10 @@ pub struct MilkwoodApp {
     check_request: Option<usize>,
     check: Option<Check>,
     check_result: Option<CheckResult>,
+    /// Language of the text to read during the soundcheck.
+    reading_language: Language,
+    /// Counts the soundchecks, so each gets another text.
+    reading_turn: usize,
     view: View,
     /// The panel open at the right edge.
     drawer: Drawer,
@@ -123,6 +128,8 @@ impl MilkwoodApp {
             check_request: None,
             check: None,
             check_result: None,
+            reading_language: Language::of_system(),
+            reading_turn: 0,
             view: View::Mixer,
             drawer: Drawer::Closed,
             fader_height: FADER_MIN,
@@ -1753,6 +1760,7 @@ impl MilkwoodApp {
                 while run.system.probe.pop().is_ok() {}
                 run.system.probe_channel.store(index, Ordering::Relaxed);
                 self.check_result = None;
+                self.reading_turn = self.reading_turn.wrapping_add(1);
                 let rate = run.system.sample_rate;
                 self.check = Some(Check {
                     channel: index,
@@ -1845,7 +1853,7 @@ impl MilkwoodApp {
                             let (title, detail) = if speaking {
                                 (
                                     "Talk now, in your normal voice",
-                                    "Say what you had for breakfast, or read a few lines. Stay at the distance you will keep in the show.",
+                                    "Read the lines below, or say what you had for breakfast. Stay at the distance you will keep in the show.",
                                 )
                             } else {
                                 (
@@ -1857,6 +1865,28 @@ impl MilkwoodApp {
                             ui.label(RichText::new(detail).color(INK_MUTED));
                         });
                     });
+                    if speaking {
+                        // Lines that bring the sounds a check has to hear:
+                        // pops, hissing s, the dark and the nasal ones.
+                        ui.add_space(10.0);
+                        widgets::card().show(ui, |ui| {
+                            ui.set_width(ui.available_width());
+                            ui.label(
+                                RichText::new(self.reading_language.text(self.reading_turn))
+                                    .size(18.0)
+                                    .color(INK),
+                            );
+                        });
+                        ui.horizontal(|ui| {
+                            for language in Language::ALL {
+                                ui.selectable_value(
+                                    &mut self.reading_language,
+                                    language,
+                                    language.name(),
+                                );
+                            }
+                        });
+                    }
                     ui.add_space(10.0);
                     widgets::meter_horizontal(ui, level, ui.available_width(), 14.0);
                     ui.add_space(10.0);
