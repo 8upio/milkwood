@@ -1,0 +1,13 @@
+[package]
+name = "milkwood-devices"
+description = "Audio device discovery and stable device identity"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+cpal.workspace = true
+anyhow.workspace = true

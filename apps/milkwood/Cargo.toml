@@ -1,0 +1,30 @@
+[package]
+name = "milkwood"
+description = "Milkwood audio mixer"
+# The mixer and the server are released separately, each with its own
+# version. The tag mixer-v<version> publishes this one.
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+milkwood-audio = { path = "../../crates/milkwood-audio" }
+milkwood-devices = { path = "../../crates/milkwood-devices" }
+milkwood-engine = { path = "../../crates/milkwood-engine" }
+milkwood-remote = { path = "../../crates/milkwood-remote" }
+milkwood-streamdeck = { path = "../../crates/milkwood-streamdeck" }
+anyhow.workspace = true
+clap.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+eframe.workspace = true
+chrono.workspace = true
+ureq.workspace = true
+rfd = "0.18"
+dirs.workspace = true
+
+[dev-dependencies]
+ab_glyph = "0.2"

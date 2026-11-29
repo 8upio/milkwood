@@ -1,0 +1,12 @@
+[package]
+name = "milkwood-clockbridge"
+description = "Bridges audio streams between independent clock domains with adaptive resampling"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+rtrb.workspace = true

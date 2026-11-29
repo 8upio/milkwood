@@ -1,0 +1,13 @@
+[package]
+name = "milkwood-engine"
+description = "Real-time mix engine: channel strips, buses, meters"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+rtrb.workspace = true
+serde.workspace = true

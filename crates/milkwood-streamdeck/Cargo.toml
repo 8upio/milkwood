@@ -1,0 +1,15 @@
+[package]
+name = "milkwood-streamdeck"
+description = "Elgato Stream Deck control surface for Milkwood"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+elgato-streamdeck = "0.14"
+image = { version = "0.25", default-features = false }
+ab_glyph = "0.2"

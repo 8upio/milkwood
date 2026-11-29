@@ -1,0 +1,20 @@
+[package]
+name = "milkwood-audio"
+description = "Audio I/O for Milkwood: device streams, clock bridges, recorder, loudness"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+milkwood-engine = { path = "../milkwood-engine" }
+milkwood-clockbridge = { path = "../milkwood-clockbridge" }
+cpal.workspace = true
+rtrb.workspace = true
+hound.workspace = true
+ebur128.workspace = true
+anyhow.workspace = true
+milkwood-player = { path = "../milkwood-player" }
+chrono.workspace = true

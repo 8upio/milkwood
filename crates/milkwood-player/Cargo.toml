@@ -1,0 +1,17 @@
+[package]
+name = "milkwood-player"
+description = "File players for Milkwood: decoding, resampling and transport"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+rtrb.workspace = true
+symphonia = { version = "0.6", features = ["mp3", "aac", "isomp4", "flac", "vorbis", "ogg", "wav", "pcm", "aiff"] }
+
+[dev-dependencies]
+hound.workspace = true
